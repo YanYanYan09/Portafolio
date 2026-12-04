@@ -492,6 +492,132 @@ Adapted for project cards.
     font-size: 0.8rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
+/* ==================== PÁGINAS DE PROYECTO ============================================================ */
+
+.pagina-proyecto { padding-top: 65px; }
+
+.banner-categoria {
+    background-color: var(--morado);
+    background-image: var(--ruido);
+    color: var(--marfil);
+    text-align: center;
+    padding: clamp(2rem, 6vw, 4rem) 5%;
+}
+
+.banner-categoria h1 {
+    font-family: var(--font1);
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.banner-categoria p { margin-top: 0.6rem; opacity: 0.85; }
+
+.proyecto { padding: 3.5rem 0 1rem; }
+
+.proyecto-titulo {
+    font-family: var(--font1);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--morado);
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.proyecto-meta {
+    text-align: center;
+    color: var(--morado);
+    opacity: 0.8;
+    margin: 0.4rem 0 2rem;
+    font-size: 0.95rem;
+}
+
+.presentacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+}
+
+.presentacion.invertida .presentacion-imagen { order: -1; }
+
+.presentacion-imagen img { width: 100%; border-radius: 17px; }
+
+.ficha h3 {
+    font-family: var(--font1);
+    font-size: 0.95rem;
+    color: var(--morado);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 1.2rem 0 0.3rem;
+}
+
+.ficha h3:first-child { margin-top: 0; }
+.ficha p { max-width: 55ch; }
+
+.herramientas-proyecto {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+}
+
+.herramientas-proyecto img { width: 36px; height: 36px; object-fit: contain; }
+.ficha .extras { font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem; }
+
+/* Separador con línea y estrella */
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--lila);
+    font-family: var(--font1);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin: 3.5rem 0 2rem;
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(74, 44, 109, 0.25);
+}
+
+.proceso { display: grid; gap: 2.5rem; }
+.paso img { width: 100%; border-radius: 17px; }
+.paso figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--morado); }
+.paso figcaption strong { font-weight: 600; }
+
+.video {
+    aspect-ratio: 16 / 9;
+    border-radius: 17px;
+    overflow: hidden;
+    background: var(--negro);
+}
+
+.video iframe { width: 100%; height: 100%; border: 0; }
+
+.volver {
+    display: block;
+    width: max-content;
+    margin: 3rem auto 4rem;
+    padding: 0.8rem 2.2rem;
+    border-radius: 12px;
+    background: var(--lila);
+    color: var(--negro);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.volver:hover { background: var(--morado); color: var(--marfil); transform: translateY(-2px); }
 
 /* ==================== CELULAR ============================================================ */
 @media (max-width: 768px) {
@@ -557,4 +683,7 @@ Adapted for project cards.
     .sobre-mi-foto { max-width: 240px; margin-inline: auto; }
     .boton-correo { padding: 0.8rem 1.4rem; }
     .pie { justify-content: center; text-align: center; }
+    .presentacion { grid-template-columns: 1fr; }
+    .presentacion-imagen,
+    .presentacion.invertida .presentacion-imagen { order: -1; }
 }
