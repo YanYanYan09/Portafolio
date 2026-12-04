@@ -22,7 +22,7 @@ html {
 }
 
 body {
-    background: var(--marfil) url("img/IU/Fondo_01.png");
+    background: var(--marfil) url("img/IU/Fondo_01.webp");
     background-size: 600px;
     /* background: var(--marfil); */
     color: var(--negro);
