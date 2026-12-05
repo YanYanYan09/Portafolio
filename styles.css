@@ -1,12 +1,14 @@
 /* STYLES */
+
 :root {
     --marfil: #fffef7;
     --morado: #4a2c6d;
     --morado-osc: #241238;
     --lila: #b57edc;
     --negro: #14101c;
-    --font1:'Rubik',system-ui,sans-serif;
+    --font1: 'Rubik', system-ui, sans-serif;
     --font2: "Poppins", sans-serif;
+    --sombra: drop-shadow(0 7px 5.2px rgba(0, 0, 0, 0.25));
     --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -22,41 +24,47 @@ html {
 }
 
 body {
-    background: var(--marfil) url("img/IU/Fondo_01.webp");
+    background: var(--marfil) url("img/IU/Fondo_01.png");
     background-size: 600px;
-    /* background: var(--marfil); */
     color: var(--negro);
-    font-family:var(--font2);
-    line-height:1.6
+    font-family: var(--font2);
+    line-height: 1.6;
 }
+
 img {
     display: block;
     max-width: 100%;
 }
-a{
-    color:inherit
-}
-:focus-visible{
-    outline:2px solid var(--lila);
-    outline-offset:3px
-}
-.wrap{
-    width:min(1080px,92%);
-    margin-inline:auto
-}
-.seccion{
-    padding:4.5rem 0
-}
-.seccion>.wrap>h2{
-    text-align:center;
-    font-size:1.4rem;
-    font-weight:800;
-    color:var(--morado);
-    margin-bottom:2rem;
-    letter-spacing:.04em
+
+a {
+    color: inherit;
 }
 
-/* ==================== MENU ============================================================ */
+:focus-visible {
+    outline: 2px solid var(--lila);
+    outline-offset: 3px;
+}
+
+.wrap {
+    width: min(1080px, 92%);
+    margin-inline: auto;
+}
+
+.seccion {
+    padding: 4.5rem 0;
+}
+
+.seccion>.wrap>h2 {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--morado);
+    margin-bottom: 2rem;
+    letter-spacing: 0.04em;
+}
+
+/* ==================== MENÚ ======================================================== */
+
 .nav {
     position: fixed;
     inset: 0 0 auto;
@@ -66,6 +74,7 @@ a{
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     border-bottom: 1px solid rgba(74, 44, 109, 0.08);
 }
+
 .nav .wrap {
     display: flex;
     justify-content: space-between;
@@ -78,66 +87,63 @@ a{
 .marca img {
     height: 50px;
     width: auto;
-    display: block;
 }
 
 .nav ul {
     display: flex;
     gap: clamp(1rem, 3vw, 2rem);
     list-style: none;
-    padding: 0;
 }
-
 
 /*
 From Uiverse.io by alexmaracinaru - https://uiverse.io/alexmaracinaru/empty-moose-12
 MIT License, Copyright (c) alexmaracinaru (Alex Maracinaru)
-Adapted for portfolio navigation links.
+Adapted for portfolio navigation and contact links.
 */
 
-.nav ul a {
+.nav ul a,
+.contacto-enlaces a {
     position: relative;
     text-decoration: none;
-    color: var(--morado);
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    transition: color 0.25s ease;
+    transition: color 0.25s ease, opacity 0.25s ease;
 }
 
-/* Línea inferior */
-.nav ul a::after {
+.nav ul a {
+    color: var(--morado);
+}
+
+.nav ul a::after,
+.contacto-enlaces a::after {
     content: "";
     position: absolute;
     width: 100%;
     height: 2px;
     bottom: -5px;
     left: 0;
-    background-color: var(--lila);
+    background: var(--lila);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.25s ease-out;
 }
 
-/* Efecto al pasar el cursor */
-.nav ul a:hover {
+.nav ul a:hover,
+.contacto-enlaces a:hover {
     color: var(--lila);
 }
 
-.nav ul a:hover::after {
+.nav ul a:hover::after,
+.nav ul a:focus-visible::after,
+.contacto-enlaces a:hover::after,
+.contacto-enlaces a:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
 }
 
-/* Accesibilidad con teclado */
-.nav ul a:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left;
-}
-
-
-/* ==================== PORTADA ============================================================ */
+/* ==================== PORTADA ===================================================== */
 
 .portada {
     min-height: 100svh;
@@ -147,10 +153,8 @@ Adapted for portfolio navigation links.
     overflow: hidden;
 }
 
-/* TÍTULO */
 .encabezado-portada {
     padding: 25px 5.1% 0;
-    text-align: left;
 }
 
 .encabezado-portada h1 {
@@ -162,13 +166,11 @@ Adapted for portfolio navigation links.
 }
 
 .encabezado-portada h2 {
-    font-family: var(--font2);
     font-size: clamp(1.2rem, 2.3vw, 3rem);
     font-weight: 700;
     color: var(--morado);
 }
 
-/* PERSONAJES */
 .versiones {
     flex: 1;
     display: flex;
@@ -198,15 +200,9 @@ Adapted for portfolio navigation links.
     height: auto;
     object-fit: contain;
     object-position: bottom;
-    /* borde blanco tipo sticker */
-    filter:
-        drop-shadow(3px 0 0 #fff)
-        drop-shadow(-3px 0 0 #fff)
-        drop-shadow(0 3px 0 #fff)
-        drop-shadow(0 -3px 0 #fff);
+    filter: var(--sombra);
 }
 
-/* JERARQUÍA DE TAMAÑOS */
 .version.boceto img,
 .version.concept img {
     max-height: 46vh;
@@ -221,13 +217,12 @@ Adapted for portfolio navigation links.
     max-height: 47vh;
 }
 
-/* FRANJA INFERIOR */
 .franja {
     background-color: var(--morado);
     background-image: var(--ruido);
     color: var(--marfil);
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     padding: calc(45px + 1.2rem) 5.1% 1.5rem;
     font-size: clamp(1rem, 2vw, 1.5rem);
@@ -237,7 +232,44 @@ Adapted for portfolio navigation links.
     margin-top: -45px;
 }
 
-/* ==================== PROYECTOS ============================================================ */
+.franja>span:last-child {
+    justify-self: end;
+}
+
+.sigue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.sigue svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: rebote 1.6s ease-in-out infinite;
+}
+
+@keyframes rebote {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+/* ==================== PROYECTOS =================================================== */
 
 .proyectos {
     background-color: var(--morado);
@@ -245,7 +277,7 @@ Adapted for portfolio navigation links.
     color: var(--marfil);
 }
 
-.seccion.proyectos > .wrap > h2 {
+.seccion.proyectos>.wrap>h2 {
     font-family: var(--font1);
     font-size: clamp(2rem, 4.5vw, 3.4rem);
     font-weight: 800;
@@ -272,11 +304,13 @@ From Uiverse.io by SteveBloX - https://uiverse.io/SteveBloX/dangerous-warthog-85
 MIT License, Copyright (c) SteveBloX (SteveBloX)
 Adapted for project cards.
 */
+
 .tarjeta-proyecto .miniatura {
+    position: relative;
     box-sizing: border-box;
     aspect-ratio: 414 / 440;
     background: rgba(217, 217, 217, 0.58);
-    border: 1px solid white;
+    border: 1px solid #fff;
     box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
     backdrop-filter: blur(6px);
     border-radius: 17px;
@@ -286,14 +320,14 @@ Adapted for project cards.
     user-select: none;
 }
 
-.tarjeta-proyecto .miniatura img {
+.tarjeta-proyecto .miniatura>img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
 .tarjeta-proyecto:hover .miniatura {
-    border: 1px solid black;
+    border: 1px solid #000;
     transform: scale(1.05);
 }
 
@@ -303,6 +337,43 @@ Adapted for project cards.
 
 .tarjeta-proyecto:focus-visible .miniatura {
     border-color: var(--lila);
+}
+
+/* Botón de flecha: indica que la tarjeta se abre */
+
+.ir {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--marfil);
+    color: var(--morado);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    transition: background 0.3s, color 0.3s;
+}
+
+.ir svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s;
+}
+
+.tarjeta-proyecto:hover .ir {
+    background: var(--lila);
+    color: var(--negro);
+}
+
+.tarjeta-proyecto:hover .ir svg {
+    transform: translate(2px, -2px);
 }
 
 .tarjeta-proyecto h3 {
@@ -317,13 +388,9 @@ Adapted for project cards.
     font-size: clamp(0.85rem, 1.2vw, 1.05rem);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tarjeta-proyecto .miniatura { transition: none; }
-}
+/* ==================== SOBRE MÍ ==================================================== */
 
-/* ==================== SOBRE MÍ ============================================================ */
-
-.seccion.sobre-mi > .wrap > h2 {
+.seccion.sobre-mi>.wrap>h2 {
     font-family: var(--font1);
     font-size: clamp(2rem, 4.5vw, 3.4rem);
     font-weight: 800;
@@ -334,9 +401,10 @@ Adapted for project cards.
 
 .sobre-mi-contenido {
     display: grid;
-    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 320px) minmax(0, 60ch);
+    justify-content: center;
     gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
+    align-items: start;
 }
 
 .sobre-mi-foto img {
@@ -346,6 +414,17 @@ Adapted for project cards.
     object-position: top;
     border-radius: 17px;
     background: var(--morado);
+    box-shadow: 15px 15px 30px #bebebe, -15px -15px 30px #fff;
+}
+
+.sobre-mi-foto .busco {
+    border-left: 3px solid var(--lila);
+    padding-left: 1rem;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--morado);
 }
 
 .sobre-mi-texto p {
@@ -353,28 +432,67 @@ Adapted for project cards.
     margin-bottom: 1rem;
 }
 
-.sobre-mi-texto .busco {
-    border-left: 3px solid var(--lila);
-    padding-left: 1rem;
-    font-weight: 500;
-    color: var(--morado);
+.sobre-mi-herramientas {
+    grid-column: 1 / -1;
+    text-align: center;
 }
 
-.sobre-mi-texto h3 {
+.sobre-mi-herramientas h3 {
     font-family: var(--font1);
     font-size: 1.2rem;
     color: var(--morado);
-    margin: 2rem 0 1rem;
+    margin-bottom: 1rem;
+}
+
+.logros-academicos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 60ch;
+    margin-top: 1.8rem;
+    padding: 1.2rem 0;
+    border-top: 1px solid rgba(74, 44, 109, 0.2);
+    border-bottom: 1px solid rgba(74, 44, 109, 0.2);
+}
+
+.logro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.2rem;
+    color: var(--morado);
+}
+
+.logro svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 0.2rem;
+}
+
+.logro strong {
+    font-family: var(--font1);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.logro span {
+    font-size: 0.72rem;
+    line-height: 1.3;
+    opacity: 0.85;
 }
 
 .herramientas {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-evenly;
     gap: 1.5rem 2.5rem;
 }
 
 .logos {
     display: flex;
+    justify-content: center;
     gap: 0.6rem;
     list-style: none;
 }
@@ -392,7 +510,7 @@ Adapted for project cards.
     opacity: 0.8;
 }
 
-/* ==================== CONTACTO ============================================================ */
+/* ==================== CONTACTO ==================================================== */
 
 .contacto {
     background: var(--negro);
@@ -400,7 +518,7 @@ Adapted for project cards.
     text-align: center;
 }
 
-.seccion.contacto > .wrap > h2 {
+.seccion.contacto>.wrap>h2 {
     font-family: var(--font1);
     font-size: clamp(2rem, 4.5vw, 3.4rem);
     font-weight: 800;
@@ -443,44 +561,15 @@ Adapted for project cards.
     margin-top: 2rem;
 }
 
-/* Mismo efecto del menú (Uiverse.io by alexmaracinaru - MIT) */
 .contacto-enlaces a {
-    position: relative;
     color: var(--marfil);
-    text-decoration: none;
     opacity: 0.85;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: color 0.25s ease, opacity 0.25s ease;
-}
-
-.contacto-enlaces a::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background-color: var(--lila);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.25s ease-out;
 }
 
 .contacto-enlaces a:hover {
-    color: var(--lila);
     opacity: 1;
 }
 
-.contacto-enlaces a:hover::after,
-.contacto-enlaces a:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left;
-}
-
-/* PIE DE PÁGINA */
 .pie {
     display: flex;
     justify-content: space-between;
@@ -492,9 +581,12 @@ Adapted for project cards.
     font-size: 0.8rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
-/* ==================== PÁGINAS DE PROYECTO ============================================================ */
 
-.pagina-proyecto { padding-top: 65px; }
+/* ==================== PÁGINAS DE PROYECTO ========================================= */
+
+.pagina-proyecto {
+    padding-top: 65px;
+}
 
 .banner-categoria {
     background-color: var(--morado);
@@ -502,6 +594,11 @@ Adapted for project cards.
     color: var(--marfil);
     text-align: center;
     padding: clamp(2rem, 6vw, 4rem) 5%;
+    border-radius: 17px;
+}
+
+.pagina-proyecto>main>.banner-categoria {
+    border-radius: 0;
 }
 
 .banner-categoria h1 {
@@ -512,9 +609,14 @@ Adapted for project cards.
     line-height: 1;
 }
 
-.banner-categoria p { margin-top: 0.6rem; opacity: 0.85; }
+.banner-categoria p {
+    margin-top: 0.6rem;
+    opacity: 0.85;
+}
 
-.proyecto { padding: 3.5rem 0 1rem; }
+.proyecto {
+    padding: 3.5rem 0 1rem;
+}
 
 .proyecto-titulo {
     font-family: var(--font1);
@@ -541,9 +643,14 @@ Adapted for project cards.
     align-items: center;
 }
 
-.presentacion.invertida .presentacion-imagen { order: -1; }
+.presentacion.invertida .presentacion-imagen {
+    order: -1;
+}
 
-.presentacion-imagen img { width: 100%; border-radius: 17px; }
+.presentacion-imagen img {
+    width: 100%;
+    border-radius: 17px;
+}
 
 .ficha h3 {
     font-family: var(--font1);
@@ -554,8 +661,19 @@ Adapted for project cards.
     margin: 1.2rem 0 0.3rem;
 }
 
-.ficha h3:first-child { margin-top: 0; }
-.ficha p { max-width: 55ch; }
+.ficha h3:first-child {
+    margin-top: 0;
+}
+
+.ficha p {
+    max-width: 55ch;
+}
+
+.ficha .extras {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
 
 .herramientas-proyecto {
     display: flex;
@@ -565,10 +683,12 @@ Adapted for project cards.
     list-style: none;
 }
 
-.herramientas-proyecto img { width: 36px; height: 36px; object-fit: contain; }
-.ficha .extras { font-size: 0.85rem; opacity: 0.8; margin-top: 0.5rem; }
+.herramientas-proyecto img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
 
-/* Separador con línea y estrella */
 .separador {
     display: flex;
     align-items: center;
@@ -590,10 +710,21 @@ Adapted for project cards.
     background: rgba(74, 44, 109, 0.25);
 }
 
-.proceso { display: grid; gap: 2.5rem; }
-.paso img { width: 100%; border-radius: 17px; }
-.paso figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--morado); }
-.paso figcaption strong { font-weight: 600; }
+.proceso {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.paso img {
+    width: 100%;
+    border-radius: 17px;
+}
+
+.paso figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--morado);
+}
 
 .video {
     aspect-ratio: 16 / 9;
@@ -602,7 +733,11 @@ Adapted for project cards.
     background: var(--negro);
 }
 
-.video iframe { width: 100%; height: 100%; border: 0; }
+.video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
 
 .volver {
     display: block;
@@ -617,23 +752,44 @@ Adapted for project cards.
     transition: background 0.25s, color 0.25s, transform 0.25s;
 }
 
-.volver:hover { background: var(--morado); color: var(--marfil); transform: translateY(-2px); }
+.volver:hover {
+    background: var(--morado);
+    color: var(--marfil);
+    transform: translateY(-2px);
+}
 
-/* ==================== CELULAR ============================================================ */
-@media (max-width: 768px) {
+/* ==================== CELULAR ===================================================== */
 
-    /* Menú */
-    .nav .wrap { height: 56px; }
-    .marca img { height: 36px; }
-    .nav ul { gap: 0.7rem; }
-    .nav ul a { font-size: 0.68rem; letter-spacing: 0.02em; }
+@media (max-width:768px) {
+    .nav .wrap {
+        height: 56px;
+    }
 
-    /* Portada */
-    .portada { padding-top: 56px; }
-    .encabezado-portada h1 { font-size: 10.5vw; }
-    .encabezado-portada h2 { font-size: 1.5rem; }
+    .marca img {
+        height: 36px;
+    }
 
-    /* Personajes: 3D arriba, los otros 4 en una fila */
+    .nav ul {
+        gap: 0.7rem;
+    }
+
+    .nav ul a {
+        font-size: 0.68rem;
+        letter-spacing: 0.02em;
+    }
+
+    .portada {
+        padding-top: 56px;
+    }
+
+    .encabezado-portada h1 {
+        font-size: 10.5vw;
+    }
+
+    .encabezado-portada h2 {
+        font-size: 1.5rem;
+    }
+
     .versiones {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -652,38 +808,166 @@ Adapted for project cards.
     .version.boceto img,
     .version.concept img,
     .version.vector img,
-    .version.pixel img { max-height: 20vh; }
-
-    .version.principal img { max-height: 30vh; }
-
-    .version img {
-        filter:
-            drop-shadow(2px 0 0 #fff)
-            drop-shadow(-2px 0 0 #fff)
-            drop-shadow(0 2px 0 #fff)
-            drop-shadow(0 -2px 0 #fff);
+    .version.pixel img {
+        max-height: 20vh;
     }
 
-    /* Franja */
+    .version.principal img {
+        max-height: 30vh;
+    }
+
     .franja {
         margin-top: -30px;
         padding-top: calc(30px + 1rem);
         font-size: 0.95rem;
     }
 
-    /* Proyectos: una tarjeta por fila */
+    .sigue span {
+        display: none;
+    }
+
     .tarjetas {
         grid-template-columns: 1fr;
         max-width: 420px;
         margin-inline: auto;
         gap: 2.5rem;
     }
-    
-    .sobre-mi-contenido { grid-template-columns: 1fr; }
-    .sobre-mi-foto { max-width: 240px; margin-inline: auto; }
-    .boton-correo { padding: 0.8rem 1.4rem; }
-    .pie { justify-content: center; text-align: center; }
-    .presentacion { grid-template-columns: 1fr; }
+
+    .sobre-mi-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-mi-foto {
+        max-width: 240px;
+        margin-inline: auto;
+    }
+
+    .logros-academicos {
+        gap: 0.4rem;
+        padding: 1rem 0;
+    }
+
+    .logro strong {
+        font-size: 1rem;
+    }
+
+    .logro span {
+        font-size: 0.65rem;
+    }
+
+    .herramientas {
+        justify-content: center;
+    }
+
+    .boton-correo {
+        padding: 0.8rem 1.4rem;
+    }
+
+    .pie {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .presentacion {
+        grid-template-columns: 1fr;
+    }
+
     .presentacion-imagen,
-    .presentacion.invertida .presentacion-imagen { order: -1; }
+    .presentacion.invertida .presentacion-imagen {
+        order: -1;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .sigue svg {
+        animation: none;
+    }
+
+    .tarjeta-proyecto .miniatura,
+    .ir svg {
+        transition: none;
+    }
+}
+/* ===== LOGROS Y HERRAMIENTAS ===== */
+
+/* ===== LOGROS ACADÉMICOS ===== */
+
+.logros-academicos {
+    margin-top: 1.2rem;
+    margin-bottom: 0;
+    padding: 0.7rem 0;
+    gap: 0.5rem;
+}
+
+.logro svg {
+    width: 20px;
+    height: 20px;
+}
+
+.logro strong {
+    font-size: 1.1rem;
+}
+
+.logro span {
+    font-size: 0.7rem;
+}
+
+/* ===== HERRAMIENTAS ===== */
+
+.sobre-mi-herramientas {
+    width: 100%;
+    margin-top: 1.2rem;
+    text-align: left;
+}
+
+.sobre-mi-herramientas h3 {
+    display: block;
+    font-family: var(--font1);
+    color: var(--morado);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.sobre-mi-herramientas .herramientas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.sobre-mi-herramientas .logos {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.6rem;
+}
+
+.sobre-mi-herramientas .logos img {
+    width: clamp(32px, 4vw, 50px);
+    height: clamp(32px, 4vw, 50px);
+    object-fit: contain;
+}
+
+.sobre-mi-herramientas .grupo-nombre {
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    text-align: left;
+}
+.seccion.sobre-mi > .wrap > h2 {
+    margin-bottom: 1.8rem;
+}
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+    .sobre-mi-herramientas .herramientas {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.2rem;
+    }
+
+    .sobre-mi-herramientas .logos img {
+        width: 36px;
+        height: 36px;
+    }
 }

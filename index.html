@@ -6,18 +6,19 @@
     <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet">    <!-- INFO -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
+    <!-- INFO -->
     <title>Yanci Herrera | Portafolio</title>
-    <link rel="icon" type="image/png" href="img/IU/LogoMorado.webp">
+    <!-- Comprueba que este favicon se vea en una pestaña clara (debe ser el logo morado) -->
+    <link rel="icon" type="image/png" href="img/IU/WhiteLogo.png">
     <meta property="og:title" content="Yanci Herrera | Artista 2D/3D">
     <meta property="og:description" content="Portafolio de arte 3D y 2D para videojuegos y animación.">
     <meta property="og:type" content="website">
+    <!-- Si la vista previa no sale en WhatsApp/LinkedIn, exporta preview.jpg (1200x630) y cambia aquí la ruta -->
     <meta property="og:image" content="https://yanyanyan09.github.io/Portafolio/img/IU/preview.webp">
     <meta property="og:url" content="https://yanyanyan09.github.io/Portafolio/index.html">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css" />
-
-
 </head>
 <body>
     <!-- Navegación -->
@@ -33,7 +34,7 @@
             <li><a href="#contacto">Contacto</a></li>
             </ul></nav>
         </div>
-    </header>  
+    </header>
     <main>
 
         <!-- PORTADA -->
@@ -44,7 +45,6 @@
                 <h2>YANCI HERRERA  |  ARTISTA 2D/3D</h2>
             </div>
             <!-- PERSONAJES -->
-             
             <div class="versiones">
                 <figure class="version boceto">
                     <img src="img/IU/YanBoceto.webp" alt="Personaje en boceto">
@@ -71,6 +71,15 @@
             <!-- FRANJA INFERIOR -->
             <div class="franja">
                 <span>COLOMBIA</span>
+
+                <!-- Sigue bajando -->
+                <a class="sigue" href="#proyectos" aria-label="Sigue bajando hasta los proyectos">
+                    <span>Sigue bajando</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M6 13l6 6 6-6"/>
+                    </svg>
+                </a>
+
                 <span>2026</span>
             </div>
         </section>
@@ -81,23 +90,39 @@
                 <h2>Proyectos</h2>
                 <div class="tarjetas">
                     <a class="tarjeta-proyecto" href="proyectos/proyecto3d.html">
-                        <div class="miniatura"><img src="img/IU/preview3.webp" alt="Arte 3D"></div>
+                        <div class="miniatura">
+                            <img src="img/IU/preview3.webp" alt="Arte 3D" loading="lazy" decoding="async">
+                            <span class="ir" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                            </span>
+                        </div>
                         <h3>ARTE 3D</h3>
                         <p>Modelado | Texturizado | Animación | Render</p>
                     </a>
                     <a class="tarjeta-proyecto" href="proyectos/proyecto2d.html">
-                        <div class="miniatura"><img src="img/IU/preview2.webp" alt="Arte 2D"></div>
+                        <div class="miniatura">
+                            <img src="img/IU/preview2.webp" alt="Arte 2D" loading="lazy" decoding="async">
+                            <span class="ir" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                            </span>
+                        </div>
                         <h3>ARTE 2D</h3>
                         <p>Ilustración | Concept art | Pixel art | UI</p>
                     </a>
                     <a class="tarjeta-proyecto" href="proyectos/proyectoMulti.html">
-                        <div class="miniatura"><img src="img/IU/previewM.webp" alt="Proyectos multidisciplinarios"></div>
+                        <div class="miniatura">
+                            <img src="img/IU/previewM.webp" alt="Proyectos multidisciplinarios" loading="lazy" decoding="async">
+                            <span class="ir" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                            </span>
+                        </div>
                         <h3>MULTIDISCIPLINARIO</h3>
                         <p>Videojuegos | Proyectos multimedia | Diseño integral</p>
                     </a>
                 </div>
             </div>
         </section>
+
         <!-- SOBRE MÍ -->
         <section class="seccion sobre-mi" id="sobre-mi">
             <div class="wrap">
@@ -105,47 +130,105 @@
                 <div class="sobre-mi-contenido">
 
                     <div class="sobre-mi-foto">
-                        <img src="img/IU/Mientras.webp" alt="Yanci Herrera">
+                        <img src="img/IU/FotoYo.webp" alt="Yanci Herrera" loading="lazy" decoding="async">
+
+                        <p class="busco">
+                            Busco prácticas en el periodo 2027-1 en diseño 2D/3D y arte para videojuegos.
+                        </p>
                     </div>
 
                     <div class="sobre-mi-texto">
-                        <p>Hola, soy Yanci, estudiante de octavo semestre de Ingeniería Multimedia en la Universidad de San Buenaventura, en Medellín. Me enfoco en el arte 3D y 2D para videojuegos y animación, y lo que más disfruto es darle vida a personajes y a proyectos que mezclan lo digital y lo artístico.</p>
-                        <p>También he trabajado con Unity, C# y desarrollo web, así que conozco cómo llega el arte al motor.</p>
-                        <p>El personaje de la portada soy yo en cinco versiones: boceto, vector, 3D, concept art y pixel art. Es mi forma de practicar cada técnica con un mismo diseño.</p>
-                        <p class="busco">Busco prácticas en el periodo 2027-1 en diseño 2D/3D y arte para videojuegos.</p>
+                        <p>¡Hola! Soy Yanci, estudiante de Ingeniería Multimedia de la Universidad de San Buenaventura, Medellín. Me enfoco en el arte 2D y 3D para videojuegos y animación, y lo que más disfruto es darle vida a personajes y crear experiencias que combinan lo digital y lo artístico.</p>
+                        <p>También he trabajado con Unity, C# y desarrollo web, lo que me permite comprender el proceso creativo desde el diseño hasta su implementación.</p>
+                        <p>El personaje de la portada soy yo en cinco versiones: boceto, vector, 3D, concept art y pixel art. Es mi forma de explorar diferentes técnicas a través de un mismo diseño y representar mi versatilidad como artista.</p>
 
-                        <h3>Herramientas</h3>
-                        <div class="herramientas">
-                            <div class="grupo">
-                                <ul class="logos">
-                                    <li><img src="img/IU/skills/Maya.png" alt="Maya" title="Maya"></li>
-                                    <li><img src="img/IU/skills/Blender.png" alt="Blender" title="Blender"></li>
-                                    <li><img src="img/IU/skills/Substance.png" alt="Substance Painter" title="Substance Painter"></li>
-                                </ul>
-                                <p class="grupo-nombre">3D</p>
+                        <!-- LOGROS ACADÉMICOS -->
+                        <div class="logros-academicos">
+
+                            <!-- Semestre -->
+                            <div class="logro">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M2 10L12 4L22 10L12 16L2 10Z"/>
+                                    <path d="M6 12.5V18Q12 23 18 18V12.5"/>
+                                    <path d="M22 10V17"/>
+                                </svg>
+
+                                <strong>9.º</strong>
+                                <span>Próximo semestre</span>
                             </div>
-                            <div class="grupo">
-                                <ul class="logos">
-                                    <li><img src="img/IU/skills/Photoshop.png" alt="Photoshop" title="Photoshop"></li>
-                                    <li><img src="img/IU/skills/Illustrator.png" alt="Illustrator" title="Illustrator"></li>
-                                    <li><img src="img/IU/skills/Figma.png" alt="Figma" title="Figma"></li>
-                                </ul>
-                                <p class="grupo-nombre">2D y diseño</p>
+
+                            <!-- Promedio -->
+                            <div class="logro">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <circle cx="12" cy="8" r="6"/>
+                                    <path d="M8 13L6 22L12 19L18 22L16 13"/>
+                                    <path d="M12 5L13 7L15 8L13 9L12 11L11 9L9 8L11 7Z"/>
+                                </svg>
+
+                                <strong>4.5 / 5.0</strong>
+                                <span>Promedio acumulado</span>
                             </div>
-                            <div class="grupo">
-                                <ul class="logos">
-                                    <li><img src="img/IU/skills/Unity.png" alt="Unity" title="Unity"></li>
-                                    <li><img src="img/IU/skills/After.png" alt="After Effects" title="After Effects"></li>
-                                    <li><img src="img/IU/skills/Premiere.png" alt="Premiere Pro" title="Premiere Pro"></li>
-                                </ul>
-                                <p class="grupo-nombre">Motor y video</p>
+
+                            <!-- Becas -->
+                            <div class="logro">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M8 3H16V10A4 4 0 0 1 8 10Z"/>
+                                    <path d="M8 5H3V7A5 5 0 0 0 8 12"/>
+                                    <path d="M16 5H21V7A5 5 0 0 1 16 12"/>
+                                    <path d="M12 14V20M7 21H17"/>
+                                </svg>
+
+                                <strong>Becas</strong>
+                                <span>EPM y Excelencia Académica</span>
+                            </div>
+
+                        </div>
+                    
+
+                        <!-- HERRAMIENTAS: ocupa desde la foto hasta el final de los logros -->
+                        <div class="sobre-mi-herramientas">
+                            <h3>Herramientas</h3>
+                            <div class="herramientas">
+                                <div class="grupo">
+                                    <ul class="logos">
+                                        <li><img src="img/IU/skills/Maya.png" alt="Maya" title="Maya" loading="lazy"></li>
+                                        <li><img src="img/IU/skills/Blender.png" alt="Blender" title="Blender" loading="lazy"></li>
+                                        <li><img src="img/IU/skills/Substance.png" alt="Substance Painter" title="Substance Painter" loading="lazy"></li>
+                                    </ul>
+                                    <p class="grupo-nombre">3D</p>
+                                </div>
+                                <div class="grupo">
+                                    <ul class="logos">
+                                        <li><img src="img/IU/skills/Photoshop.png" alt="Photoshop" title="Photoshop" loading="lazy"></li>
+                                        <li><img src="img/IU/skills/Illustrator.png" alt="Illustrator" title="Illustrator" loading="lazy"></li>
+                                        <li><img src="img/IU/skills/Figma.png" alt="Figma" title="Figma" loading="lazy"></li>
+                                    </ul>
+                                    <p class="grupo-nombre">2D y diseño</p>
+                                </div>
+                                <div class="grupo">
+                                    <ul class="logos">
+                                        <li><img src="img/IU/skills/Unity.png" alt="Unity" title="Unity" loading="lazy"></li>
+                                        <li><img src="img/IU/skills/After.png" alt="After Effects" title="After Effects" loading="lazy"></li>
+                                        <li><img src="img/IU/skills/Premiere.png" alt="Premiere Pro" title="Premiere Pro" loading="lazy"></li>
+                                    </ul>
+                                    <p class="grupo-nombre">Motor y video</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
+
         <!-- CONTACTO -->
         <section class="seccion contacto" id="contacto">
             <div class="wrap">
